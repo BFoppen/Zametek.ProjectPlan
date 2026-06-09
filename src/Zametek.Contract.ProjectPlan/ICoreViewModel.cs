@@ -1,11 +1,12 @@
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using Zametek.Common.ProjectPlan;
 using Zametek.Maths.Graphs;
 
 namespace Zametek.Contract.ProjectPlan
 {
     public interface ICoreViewModel
-        : IKillSubscriptions, IDisposable
+        : IKillSubscriptions, IDisposable, INotifyPropertyChanged
     {
         bool IsBusy { get; }
 

@@ -4,6 +4,8 @@ using PlantUml.Net;
 using ReactiveUI;
 using SkiaSharp;
 using Svg.Skia;
+using System.ComponentModel;
+using System.Net.Http;
 using System.Reactive;
 using System.Reactive.Linq;
 using System.Text;
@@ -44,6 +46,7 @@ namespace Zametek.ViewModel.ProjectPlan
         private readonly ICoreViewModel m_CoreViewModel;
         private readonly ISettingService m_SettingService;
         private readonly IDialogService m_DialogService;
+        private readonly IPlantUmlRenderer m_PlantUmlRenderer;
 
         private readonly IDisposable? m_BuildDependencyGraphDataSub;
         private readonly IDisposable? m_BuildDependencyGraphImageSub;
@@ -55,15 +58,18 @@ namespace Zametek.ViewModel.ProjectPlan
         public DependencyGraphManagerViewModel(
             ICoreViewModel coreViewModel,
             ISettingService settingService,
-            IDialogService dialogService)
+            IDialogService dialogService,
+            IPlantUmlRenderer plantUmlRenderer)
         {
             ArgumentNullException.ThrowIfNull(coreViewModel);
             ArgumentNullException.ThrowIfNull(settingService);
             ArgumentNullException.ThrowIfNull(dialogService);
+            ArgumentNullException.ThrowIfNull(plantUmlRenderer);
             m_Lock = new();
             m_CoreViewModel = coreViewModel;
             m_SettingService = settingService;
             m_DialogService = dialogService;
+            m_PlantUmlRenderer = plantUmlRenderer;
 
             m_DependencyGraphData = string.Empty;
             m_DependencyGraphImage = new SvgImage();
@@ -72,6 +78,8 @@ namespace Zametek.ViewModel.ProjectPlan
                 ReactiveCommand<Unit, Unit> saveDependencyGraphImageFileCommand = ReactiveCommand.CreateFromTask(SaveDependencyGraphImageFileAsync);
                 SaveDependencyGraphImageFileCommand = saveDependencyGraphImageFileCommand;
             }
+
+            RetryCommand = ReactiveCommand.CreateFromTask(BuildDependencyGraphDiagramDataAsync);
 
             m_IsBusy = this
                 .WhenAnyValue(dgm => dgm.m_CoreViewModel.IsBusy)
@@ -89,15 +97,19 @@ namespace Zametek.ViewModel.ProjectPlan
                 .WhenAnyValue(dgm => dgm.m_CoreViewModel.BaseTheme)
                 .ToProperty(this, dgm => dgm.BaseTheme);
 
-            m_BuildDependencyGraphDataSub = this
-                .WhenAnyValue(
-                    dgm => dgm.m_CoreViewModel.ArrowGraph,
-                    dgm => dgm.m_CoreViewModel.BaseTheme)
+            m_BuildDependencyGraphDataSub = Observable
+                .FromEventPattern<PropertyChangedEventHandler, PropertyChangedEventArgs>(
+                    h => m_CoreViewModel.PropertyChanged += h,
+                    h => m_CoreViewModel.PropertyChanged -= h)
+                .Where(e =>
+                    e.EventArgs.PropertyName == nameof(ICoreViewModel.ArrowGraph) ||
+                    e.EventArgs.PropertyName == nameof(ICoreViewModel.BaseTheme))
                 .ObserveOn(RxApp.TaskpoolScheduler)
                 .Subscribe(async _ => await BuildDependencyGraphDiagramDataAsync());
 
             m_BuildDependencyGraphImageSub = this
                 .WhenAnyValue(dgm => dgm.DependencyGraphData)
+                .Skip(1)
                 .ObserveOn(RxApp.TaskpoolScheduler)
                 .Subscribe(async _ => await BuildDependencyGraphDiagramAsync());
 
@@ -123,27 +135,41 @@ namespace Zametek.ViewModel.ProjectPlan
 
         #region Private Methods
 
-        private async Task BuildDependencyGraphDiagramDataAsync()
+        private string BuildPlantUmlLocked()
+        {
+            lock (m_Lock)
+            {
+                ProjectScenarioModel projectScenarioModel = m_CoreViewModel.BuildProjectScenario();
+                return PlantUmlExportService.GeneratePlantUml(
+                    projectScenarioModel.DependentActivities,
+                    projectScenarioModel.WorkStreamSettings);
+            }
+        }
+
+        public async Task BuildDependencyGraphDiagramDataAsync()
         {
             try
             {
                 await Task.Run(async () =>
                 {
-                    string puml;
-                    lock (m_Lock)
-                    {
-                        ProjectScenarioModel projectScenarioModel = m_CoreViewModel.BuildProjectScenario();
-                        puml = PlantUmlExportService.GeneratePlantUml(
-                            projectScenarioModel.DependentActivities,
-                            projectScenarioModel.WorkStreamSettings);
-                    }
-
-                    IPlantUmlRenderer renderer = new RendererFactory().CreateRenderer();
-                    byte[] svgBytes = await renderer.RenderAsync(puml, OutputFormat.Svg, CancellationToken.None);
+                    string puml = BuildPlantUmlLocked();
+                    byte[] svgBytes = await m_PlantUmlRenderer.RenderAsync(puml, OutputFormat.Svg, CancellationToken.None);
                     string svgText = Encoding.UTF8.GetString(svgBytes);
 
+                    IsNetworkError = false;
+                    NetworkErrorMessage = null;
                     DependencyGraphData = svgText;
                 });
+            }
+            catch (HttpRequestException ex)
+            {
+                IsNetworkError = true;
+                NetworkErrorMessage = ex.Message;
+            }
+            catch (TaskCanceledException ex)
+            {
+                IsNetworkError = true;
+                NetworkErrorMessage = ex.Message;
             }
             catch (Exception ex)
             {
@@ -225,6 +251,22 @@ namespace Zametek.ViewModel.ProjectPlan
         private readonly ObservableAsPropertyHelper<BaseTheme> m_BaseTheme;
         public BaseTheme BaseTheme => m_BaseTheme.Value;
 
+        private bool m_IsNetworkError;
+        public bool IsNetworkError
+        {
+            get => m_IsNetworkError;
+            set => this.RaiseAndSetIfChanged(ref m_IsNetworkError, value);
+        }
+
+        private string? m_NetworkErrorMessage;
+        public string? NetworkErrorMessage
+        {
+            get => m_NetworkErrorMessage;
+            set => this.RaiseAndSetIfChanged(ref m_NetworkErrorMessage, value);
+        }
+
+        public ICommand RetryCommand { get; }
+
         public ICommand SaveDependencyGraphImageFileCommand { get; }
 
         public async Task SaveDependencyGraphImageFileAsync(string? filename)
@@ -252,14 +294,7 @@ namespace Zametek.ViewModel.ProjectPlan
                         })
                         .Case($".{Resource.ProjectPlan.Filters.Filter_PlantUmlFileExtension}", _ =>
                         {
-                            lock (m_Lock)
-                            {
-                                ProjectScenarioModel projectScenarioModel = m_CoreViewModel.BuildProjectScenario();
-                                string puml = PlantUmlExportService.GeneratePlantUml(
-                                    projectScenarioModel.DependentActivities,
-                                    projectScenarioModel.WorkStreamSettings);
-                                File.WriteAllText(filename, puml);
-                            }
+                            File.WriteAllText(filename, BuildPlantUmlLocked());
                         })
                         .Default(_ => throw new ArgumentOutOfRangeException(nameof(filename), @$"{Resource.ProjectPlan.Messages.Message_UnableToSaveFile} {filename}"));
                 }
@@ -273,12 +308,7 @@ namespace Zametek.ViewModel.ProjectPlan
             }
         }
 
-        public void BuildDependencyGraphDiagramData()
-        {
-            // Data is built asynchronously via BuildDependencyGraphDiagramDataAsync
-            // This synchronous method triggers the async pipeline
-            _ = BuildDependencyGraphDiagramDataAsync();
-        }
+        public void BuildDependencyGraphDiagramData() => _ = BuildDependencyGraphDiagramDataAsync();
 
         public void BuildDependencyGraphDiagramImage()
         {

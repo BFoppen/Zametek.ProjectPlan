@@ -1,6 +1,7 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using Dock.Model.Core;
+using PlantUml.Net;
 using ReactiveUI;
 using ReactiveUI.Avalonia;
 using Splat;
@@ -90,6 +91,9 @@ namespace Zametek.ProjectPlan
             builder.RegisterType<DialogService>()
                 .As<IDialogService>()
                 .As<DialogService>()
+                .SingleInstance();
+            builder.Register(_ => new RendererFactory().CreateRenderer())
+                .As<IPlantUmlRenderer>()
                 .SingleInstance();
             builder.RegisterType<GraphCompilationService>()
                 .As<IGraphCompilationService>()

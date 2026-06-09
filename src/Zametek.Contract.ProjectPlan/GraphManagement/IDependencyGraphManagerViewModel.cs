@@ -16,6 +16,12 @@ namespace Zametek.Contract.ProjectPlan
 
         BaseTheme BaseTheme { get; }
 
+        bool IsNetworkError { get; set; }
+
+        string? NetworkErrorMessage { get; set; }
+
+        ICommand RetryCommand { get; }
+
         ICommand SaveDependencyGraphImageFileCommand { get; }
 
         Task SaveDependencyGraphImageFileAsync(string? filename);

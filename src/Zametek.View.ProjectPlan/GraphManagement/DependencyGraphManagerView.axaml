@@ -2,11 +2,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-			 xmlns:resources="using:Zametek.Resource.ProjectPlan"
-			 xmlns:svg="clr-namespace:Avalonia.Svg;assembly=Avalonia.Svg"
-			 xmlns:local="using:Zametek.View.ProjectPlan"
-			 xmlns:vm="using:Zametek.ViewModel.ProjectPlan"
-			 x:DataType="vm:DependencyGraphManagerViewModel"
+		 xmlns:resources="using:Zametek.Resource.ProjectPlan"
+		 xmlns:svg="clr-namespace:Avalonia.Svg;assembly=Avalonia.Svg"
+		 xmlns:local="using:Zametek.View.ProjectPlan"
+		 xmlns:vm="using:Zametek.ViewModel.ProjectPlan"
+		 x:DataType="vm:DependencyGraphManagerViewModel"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Zametek.View.ProjectPlan.DependencyGraphManagerView">
 	<UserControl.Resources>
@@ -32,38 +32,76 @@
 						Margin="11"/>
 			</DockPanel>
 
-			<ScrollViewer PointerPressed="ScrollViewer_PointerPressed"
-						  PointerReleased="ScrollViewer_PointerReleased"
-						  PointerMoved="ScrollViewer_PointerMoved"
-						  PointerWheelChanged="Zoom_PointerWheelChanged"
-						  HorizontalScrollBarVisibility="Auto"
-						  VerticalScrollBarVisibility="Auto"
-						  Name="viewer"
-						  Background="{Binding Path=BaseTheme, Mode=OneWay, Converter={StaticResource themeToBackgroundConverter}}">
-				<ScrollViewer.ContextMenu>
-					<ContextMenu>
-						<MenuItem Header="{x:Static resources:Menus.Menu_SaveAs}"
-								  Command="{Binding Path=SaveDependencyGraphImageFileCommand, Mode=OneWay}"/>
-					</ContextMenu>
-				</ScrollViewer.ContextMenu>
+			<!--Grid layers ScrollViewer and banner; both remain in the visual tree-->
+			<Grid>
+				<ScrollViewer PointerPressed="ScrollViewer_PointerPressed"
+							  PointerReleased="ScrollViewer_PointerReleased"
+							  PointerMoved="ScrollViewer_PointerMoved"
+							  PointerWheelChanged="Zoom_PointerWheelChanged"
+							  HorizontalScrollBarVisibility="Auto"
+							  VerticalScrollBarVisibility="Auto"
+							  Name="viewer"
+							  Background="{Binding Path=BaseTheme, Mode=OneWay, Converter={StaticResource themeToBackgroundConverter}}">
+					<ScrollViewer.ContextMenu>
+						<ContextMenu>
+							<MenuItem Header="{x:Static resources:Menus.Menu_SaveAs}"
+									  Command="{Binding Path=SaveDependencyGraphImageFileCommand, Mode=OneWay}"/>
+						</ContextMenu>
+					</ScrollViewer.ContextMenu>
 
-				<!--Use the Grid to ensure the image is centered during zoom-->
-				<Grid HorizontalAlignment="Center"
-					  VerticalAlignment="Center">
-					<LayoutTransformControl Classes="screen pdf">
-						<LayoutTransformControl.LayoutTransform>
-							<ScaleTransform ScaleX="{Binding Value, ElementName=zoomer, Mode=TwoWay}"
-											ScaleY="{Binding Value, ElementName=zoomer, Mode=TwoWay}"/>
-						</LayoutTransformControl.LayoutTransform>
+					<!--Use the Grid to ensure the image is centered during zoom-->
+					<Grid HorizontalAlignment="Center"
+						  VerticalAlignment="Center">
+						<LayoutTransformControl Classes="screen pdf">
+							<LayoutTransformControl.LayoutTransform>
+								<ScaleTransform ScaleX="{Binding Value, ElementName=zoomer, Mode=TwoWay}"
+												ScaleY="{Binding Value, ElementName=zoomer, Mode=TwoWay}"/>
+							</LayoutTransformControl.LayoutTransform>
 
-						<Image Stretch="None"
-							   PointerWheelChanged="Zoom_PointerWheelChanged"
-							   Source="{Binding Path=DependencyGraphImage, Mode=OneWay}"
-							   RenderTransformOrigin="0.5,0.5">
-						</Image>
-					</LayoutTransformControl>
-				</Grid>
-			</ScrollViewer>
+							<Image Stretch="None"
+								   PointerWheelChanged="Zoom_PointerWheelChanged"
+								   Source="{Binding Path=DependencyGraphImage, Mode=OneWay}"
+								   RenderTransformOrigin="0.5,0.5">
+							</Image>
+						</LayoutTransformControl>
+					</Grid>
+				</ScrollViewer>
+
+				<!--Network error banner — wired in code-behind via DataContextChanged + INPC-->
+				<StackPanel Name="networkErrorBanner"
+							IsVisible="False"
+							Orientation="Horizontal"
+							VerticalAlignment="Top"
+							HorizontalAlignment="Stretch"
+							Background="#FFFDE7"
+							Margin="0"
+							Spacing="8"
+							ZIndex="1">
+					<Border Background="#FFF8E1"
+							BorderBrush="#FFB300"
+							BorderThickness="0,0,0,2"
+							Padding="10,6"
+							HorizontalAlignment="Stretch">
+						<StackPanel Orientation="Horizontal"
+									Spacing="8"
+									VerticalAlignment="Center">
+							<TextBlock Text="⚠"
+									   FontSize="16"
+									   VerticalAlignment="Center"
+									   Foreground="#E65100"/>
+							<TextBlock Name="networkErrorText"
+									   TextWrapping="Wrap"
+									   VerticalAlignment="Center"
+									   Foreground="#4E342E"
+									   MaxWidth="500"/>
+							<Button Name="retryButton"
+									Content="Retry"
+									Padding="10,4"
+									VerticalAlignment="Center"/>
+						</StackPanel>
+					</Border>
+				</StackPanel>
+			</Grid>
 		</DockPanel>
 	</DockPanel>
 </UserControl>

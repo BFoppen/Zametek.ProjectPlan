@@ -3,9 +3,13 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using System;
+using System.ComponentModel;
+using Zametek.Contract.ProjectPlan;
 
 namespace Zametek.View.ProjectPlan
 {
+    // Much of the panning capability was taken from here:
+    // https://www.codeproject.com/Articles/97871/WPF-simple-zoom-and-drag-support-in-a-ScrollViewer
     public partial class DependencyGraphManagerView
         : UserControl
     {
@@ -13,9 +17,47 @@ namespace Zametek.View.ProjectPlan
         private Point m_CurrentPoint = new();
         private const double c_SliderDelta = 0.1;
 
+        private IDependencyGraphManagerViewModel? m_ViewModel;
+
         public DependencyGraphManagerView()
         {
             InitializeComponent();
+            DataContextChanged += OnDataContextChanged;
+            retryButton.Click += (_, _) => m_ViewModel?.RetryCommand?.Execute(null);
+        }
+
+        private void OnDataContextChanged(object? sender, EventArgs e)
+        {
+            if (m_ViewModel is INotifyPropertyChanged prev)
+            {
+                prev.PropertyChanged -= OnViewModelPropertyChanged;
+            }
+
+            m_ViewModel = DataContext as IDependencyGraphManagerViewModel;
+
+            if (m_ViewModel is INotifyPropertyChanged next)
+            {
+                next.PropertyChanged += OnViewModelPropertyChanged;
+            }
+
+            SyncBanner();
+        }
+
+        private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            switch (e.PropertyName)
+            {
+                case nameof(IDependencyGraphManagerViewModel.IsNetworkError):
+                case nameof(IDependencyGraphManagerViewModel.NetworkErrorMessage):
+                    SyncBanner();
+                    break;
+            }
+        }
+
+        private void SyncBanner()
+        {
+            networkErrorBanner.IsVisible = m_ViewModel?.IsNetworkError ?? false;
+            networkErrorText.Text = m_ViewModel?.NetworkErrorMessage;
         }
 
         private void ScrollViewer_PointerMoved(object? sender, PointerEventArgs e)
@@ -61,7 +103,7 @@ namespace Zametek.View.ProjectPlan
             {
                 Point pointer = e.GetPosition(scrollViewer);
                 if (pointer.X <= scrollViewer.Viewport.Width
-                    && pointer.Y < scrollViewer.Viewport.Height)
+                    && pointer.Y < scrollViewer.Viewport.Height) //make sure we still can use the scrollbars
                 {
                     scrollViewer.Cursor = new Cursor(StandardCursorType.SizeAll);
                     m_LastDragPoint = pointer;
@@ -73,6 +115,7 @@ namespace Zametek.View.ProjectPlan
         {
             ArgumentNullException.ThrowIfNull(e);
 
+            // Centering of the zoom will be handled by the slider ValueChanged event.
             if (e.Delta.Y > 0)
             {
                 zoomer.Value += c_SliderDelta;
@@ -92,12 +135,14 @@ namespace Zametek.View.ProjectPlan
             Vector oldOffset = viewer.Offset;
             double newZoom = e.NewValue;
 
+            // This centers the zoom according to the last position of the mouse pointer.
             Vector newOffset = CalculateOffsetVector(oldOffset, oldZoom, newZoom);
             viewer.Offset = newOffset;
         }
 
         private Vector CalculateOffsetVector(Vector oldOffset, double oldZoom, double newZoom)
         {
+            // Reposition the scrollviewer to center the image zoom on the mouse pointer.
             double factor = newZoom / oldZoom;
 
             return new Vector(
