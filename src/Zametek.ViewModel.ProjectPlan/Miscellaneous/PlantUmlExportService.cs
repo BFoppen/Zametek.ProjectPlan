@@ -162,6 +162,22 @@ namespace Zametek.ViewModel.ProjectPlan
             return $"#{colorFormat.R:x2}{colorFormat.G:x2}{colorFormat.B:x2}";
         }
 
+        private static string ToPlantUmlAlias(int id)
+        {
+            return id < 0
+                ? $"ID_m{Math.Abs(id)}"
+                : $"ID{id}";
+        }
+
+        private static string EscapePlantUmlLabel(string? value)
+        {
+            return (value ?? string.Empty)
+                .Replace("\\", "\\\\")
+                .Replace("\"", "\\\"")
+                .Replace("\r", string.Empty)
+                .Replace("\n", "\\n");
+        }
+
         private static void AppendActivityDeclarations(
             StringBuilder sb,
             Dictionary<int, DependentActivityModel> activitiesById,
@@ -171,18 +187,19 @@ namespace Zametek.ViewModel.ProjectPlan
             foreach (int id in sortedIds)
             {
                 DependentActivityModel activity = activitiesById[id];
-                string name = activity.Activity.Name.Replace("\"", "\\\"");
+                string name = EscapePlantUmlLabel(activity.Activity.Name);
+                string alias = ToPlantUmlAlias(id);
                 int duration = activity.Activity.Duration;
                 string? color = ResolveColor(activity.Activity, duration, workStreamColors);
                 string colorSuffix = color is not null ? $" {color}" : string.Empty;
 
                 if (duration == 0)
                 {
-                    sb.Append($"circle \"{name}\" as ID{id}{colorSuffix}\n");
+                    sb.Append($"circle \"{name}\" as {alias}{colorSuffix}\n");
                 }
                 else
                 {
-                    sb.Append($"rectangle \"{name}\\n({duration}d)\" as ID{id}{colorSuffix}\n");
+                    sb.Append($"rectangle \"{name}\\n({duration}d)\" as {alias}{colorSuffix}\n");
                 }
             }
         }
@@ -195,9 +212,12 @@ namespace Zametek.ViewModel.ProjectPlan
             foreach (int id in sortedIds)
             {
                 DependentActivityModel activity = activitiesById[id];
+                string activityAlias = ToPlantUmlAlias(id);
+
                 foreach (int dependenciesId in activity.Dependencies)
                 {
-                    sb.Append($"ID{id} --> ID{dependenciesId}\n");
+                    string dependencyAlias = ToPlantUmlAlias(dependenciesId);
+                    sb.Append($"{activityAlias} --> {dependencyAlias}\n");
                 }
             }
         }
@@ -209,7 +229,7 @@ namespace Zametek.ViewModel.ProjectPlan
         {
             foreach (int id in sortedIds.Where(id => noIncomingIds.Contains(id)))
             {
-                sb.Append($"start --> ID{id}\n");
+                sb.Append($"start --> {ToPlantUmlAlias(id)}\n");
             }
         }
 
@@ -220,7 +240,7 @@ namespace Zametek.ViewModel.ProjectPlan
         {
             foreach (int id in sortedIds.Where(id => noOutgoingIds.Contains(id)))
             {
-                sb.Append($"ID{id} --> end\n");
+                sb.Append($"{ToPlantUmlAlias(id)} --> end\n");
             }
         }
     }
