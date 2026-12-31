@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sources: src/Zametek.ViewModel.ProjectPlan/TrackingManagement/ProgressTrackingManagerViewModel.cs, TrackingManagement/EffortTrackingManagerViewModel.cs, TrackingManagement/ResourceTimesheetViewModel.cs, ActivityManagement/ActivityTrackerSetViewModel.cs, Core/CoreViewModel.cs:ReviseTrackers -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_bp05" targetNamespace="http://bpmn.io/schema/bpmn" exporter="functional-doc-toolkit" exporterVersion="1">
+  <bpmn:collaboration id="Collaboration_bp05">
+    <bpmn:participant id="Pool_actor_bp05" name="Planner" processRef="Process_actor_bp05" />
+    <bpmn:participant id="Pool_sys_bp05" name="System" processRef="Process_sys_bp05" />
+    <bpmn:messageFlow id="mf9_bp05" sourceRef="at2_bp05" targetRef="ev4_bp05" />
+    <bpmn:messageFlow id="mf12_bp05" sourceRef="ev7_bp05" targetRef="at10_bp05" />
+    <bpmn:messageFlow id="mf22_bp05" sourceRef="at13_bp05" targetRef="ev15_bp05" />
+    <bpmn:messageFlow id="mf34_bp05" sourceRef="at23_bp05" targetRef="ev25_bp05" />
+    <bpmn:messageFlow id="mf37_bp05" sourceRef="ev32_bp05" targetRef="at35_bp05" />
+    <bpmn:messageFlow id="mf49_bp05" sourceRef="at38_bp05" targetRef="ev40_bp05" />
+    <bpmn:messageFlow id="mf52_bp05" sourceRef="ev47_bp05" targetRef="at50_bp05" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_actor_bp05" isExecutable="false">
+    <bpmn:startEvent id="ev1_bp05" name="Planner opens Progress or Effort tab">
+      <bpmn:outgoing>af3_bp05</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_s_bp05" />
+    </bpmn:startEvent>
+    <bpmn:task id="at2_bp05" name="Open tracking tab">
+      <bpmn:incoming>af3_bp05</bpmn:incoming>
+      <bpmn:outgoing>af11_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at10_bp05" name="Navigate tracking window">
+      <bpmn:incoming>af11_bp05</bpmn:incoming>
+      <bpmn:outgoing>af14_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at13_bp05" name="Enter % complete per activity per day">
+      <bpmn:incoming>af14_bp05</bpmn:incoming>
+      <bpmn:outgoing>af24_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at23_bp05" name="Enter % worked per resource per day">
+      <bpmn:incoming>af24_bp05</bpmn:incoming>
+      <bpmn:outgoing>af36_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at35_bp05" name="See day totals">
+      <bpmn:incoming>af36_bp05</bpmn:incoming>
+      <bpmn:outgoing>af39_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at38_bp05" name="Wait for recompile">
+      <bpmn:incoming>af39_bp05</bpmn:incoming>
+      <bpmn:outgoing>af51_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at50_bp05" name="Review earned value and Gantt">
+      <bpmn:incoming>af51_bp05</bpmn:incoming>
+      <bpmn:outgoing>af54_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev53_bp05" name="Tracking recorded, earned value updated">
+      <bpmn:incoming>af54_bp05</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="af3_bp05" sourceRef="ev1_bp05" targetRef="at2_bp05" />
+    <bpmn:sequenceFlow id="af11_bp05" sourceRef="at2_bp05" targetRef="at10_bp05" />
+    <bpmn:sequenceFlow id="af14_bp05" sourceRef="at10_bp05" targetRef="at13_bp05" />
+    <bpmn:sequenceFlow id="af24_bp05" sourceRef="at13_bp05" targetRef="at23_bp05" />
+    <bpmn:sequenceFlow id="af36_bp05" sourceRef="at23_bp05" targetRef="at35_bp05" />
+    <bpmn:sequenceFlow id="af39_bp05" sourceRef="at35_bp05" targetRef="at38_bp05" />
+    <bpmn:sequenceFlow id="af51_bp05" sourceRef="at38_bp05" targetRef="at50_bp05" />
+    <bpmn:sequenceFlow id="af54_bp05" sourceRef="at50_bp05" targetRef="ev53_bp05" />
+  </bpmn:process>
+  <bpmn:process id="Process_sys_bp05" isExecutable="false">
+    <bpmn:startEvent id="ev4_bp05">
+      <bpmn:outgoing>sf6_bp05</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_3_bp05" />
+    </bpmn:startEvent>
+    <bpmn:task id="st5_bp05" name="Show 15-day window">
+      <bpmn:incoming>sf6_bp05</bpmn:incoming>
+      <bpmn:outgoing>sf8_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev7_bp05">
+      <bpmn:incoming>sf8_bp05</bpmn:incoming>
+      <bpmn:messageEventDefinition id="med_6_bp05" />
+    </bpmn:endEvent>
+    <bpmn:startEvent id="ev15_bp05">
+      <bpmn:outgoing>sf17_bp05</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_14_bp05" />
+    </bpmn:startEvent>
+    <bpmn:task id="st16_bp05" name="Store activity tracker">
+      <bpmn:incoming>sf17_bp05</bpmn:incoming>
+      <bpmn:outgoing>sf19_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="st18_bp05" name="Mark activity uncompiled">
+      <bpmn:incoming>sf19_bp05</bpmn:incoming>
+      <bpmn:outgoing>sf21_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev20_bp05">
+      <bpmn:incoming>sf21_bp05</bpmn:incoming>
+      <bpmn:messageEventDefinition id="med_19_bp05" />
+    </bpmn:endEvent>
+    <bpmn:startEvent id="ev25_bp05">
+      <bpmn:outgoing>sf27_bp05</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_24_bp05" />
+    </bpmn:startEvent>
+    <bpmn:task id="st26_bp05" name="Store effort booking">
+      <bpmn:incoming>sf27_bp05</bpmn:incoming>
+      <bpmn:outgoing>sf29_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="st28_bp05" name="Classify day total vs 100%">
+      <bpmn:incoming>sf29_bp05</bpmn:incoming>
+      <bpmn:outgoing>sf31_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="st30_bp05" name="Push resource settings to core">
+      <bpmn:incoming>sf31_bp05</bpmn:incoming>
+      <bpmn:outgoing>sf33_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev32_bp05">
+      <bpmn:incoming>sf33_bp05</bpmn:incoming>
+      <bpmn:messageEventDefinition id="med_31_bp05" />
+    </bpmn:endEvent>
+    <bpmn:startEvent id="ev40_bp05">
+      <bpmn:outgoing>sf42_bp05</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_39_bp05" />
+    </bpmn:startEvent>
+    <bpmn:task id="st41_bp05" name="Revise trackers">
+      <bpmn:incoming>sf42_bp05</bpmn:incoming>
+      <bpmn:outgoing>sf44_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="st43_bp05" name="Compile plan">
+      <bpmn:incoming>sf44_bp05</bpmn:incoming>
+      <bpmn:outgoing>sf46_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="st45_bp05" name="Build Plan / Progress / Effort series">
+      <bpmn:incoming>sf46_bp05</bpmn:incoming>
+      <bpmn:outgoing>sf48_bp05</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev47_bp05">
+      <bpmn:incoming>sf48_bp05</bpmn:incoming>
+      <bpmn:messageEventDefinition id="med_46_bp05" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="sf6_bp05" sourceRef="ev4_bp05" targetRef="st5_bp05" />
+    <bpmn:sequenceFlow id="sf8_bp05" sourceRef="st5_bp05" targetRef="ev7_bp05" />
+    <bpmn:sequenceFlow id="sf17_bp05" sourceRef="ev15_bp05" targetRef="st16_bp05" />
+    <bpmn:sequenceFlow id="sf19_bp05" sourceRef="st16_bp05" targetRef="st18_bp05" />
+    <bpmn:sequenceFlow id="sf21_bp05" sourceRef="st18_bp05" targetRef="ev20_bp05" />
+    <bpmn:sequenceFlow id="sf27_bp05" sourceRef="ev25_bp05" targetRef="st26_bp05" />
+    <bpmn:sequenceFlow id="sf29_bp05" sourceRef="st26_bp05" targetRef="st28_bp05" />
+    <bpmn:sequenceFlow id="sf31_bp05" sourceRef="st28_bp05" targetRef="st30_bp05" />
+    <bpmn:sequenceFlow id="sf33_bp05" sourceRef="st30_bp05" targetRef="ev32_bp05" />
+    <bpmn:sequenceFlow id="sf42_bp05" sourceRef="ev40_bp05" targetRef="st41_bp05" />
+    <bpmn:sequenceFlow id="sf44_bp05" sourceRef="st41_bp05" targetRef="st43_bp05" />
+    <bpmn:sequenceFlow id="sf46_bp05" sourceRef="st43_bp05" targetRef="st45_bp05" />
+    <bpmn:sequenceFlow id="sf48_bp05" sourceRef="st45_bp05" targetRef="ev47_bp05" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_bp05">
+    <bpmndi:BPMNPlane id="BPMNPlane_bp05" bpmnElement="Collaboration_bp05">
+      <bpmndi:BPMNShape id="Pool_actor_di_bp05" bpmnElement="Pool_actor_bp05" isHorizontal="true"><dc:Bounds x="160" y="80" width="2414" height="280" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_sys_di_bp05" bpmnElement="Pool_sys_bp05" isHorizontal="true"><dc:Bounds x="160" y="390" width="2414" height="280" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev1_bp05_di" bpmnElement="ev1_bp05"><dc:Bounds x="230" y="202" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="198" y="244" width="100" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at2_bp05_di" bpmnElement="at2_bp05"><dc:Bounds x="336" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev4_bp05_di" bpmnElement="ev4_bp05"><dc:Bounds x="368" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st5_bp05_di" bpmnElement="st5_bp05"><dc:Bounds x="434" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev7_bp05_di" bpmnElement="ev7_bp05"><dc:Bounds x="564" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at10_bp05_di" bpmnElement="at10_bp05"><dc:Bounds x="532" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at13_bp05_di" bpmnElement="at13_bp05"><dc:Bounds x="702" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev15_bp05_di" bpmnElement="ev15_bp05"><dc:Bounds x="734" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st16_bp05_di" bpmnElement="st16_bp05"><dc:Bounds x="800" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st18_bp05_di" bpmnElement="st18_bp05"><dc:Bounds x="930" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev20_bp05_di" bpmnElement="ev20_bp05"><dc:Bounds x="1060" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at23_bp05_di" bpmnElement="at23_bp05"><dc:Bounds x="1166" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev25_bp05_di" bpmnElement="ev25_bp05"><dc:Bounds x="1198" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st26_bp05_di" bpmnElement="st26_bp05"><dc:Bounds x="1264" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st28_bp05_di" bpmnElement="st28_bp05"><dc:Bounds x="1394" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st30_bp05_di" bpmnElement="st30_bp05"><dc:Bounds x="1524" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev32_bp05_di" bpmnElement="ev32_bp05"><dc:Bounds x="1654" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at35_bp05_di" bpmnElement="at35_bp05"><dc:Bounds x="1622" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at38_bp05_di" bpmnElement="at38_bp05"><dc:Bounds x="1792" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev40_bp05_di" bpmnElement="ev40_bp05"><dc:Bounds x="1824" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st41_bp05_di" bpmnElement="st41_bp05"><dc:Bounds x="1890" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st43_bp05_di" bpmnElement="st43_bp05"><dc:Bounds x="2020" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st45_bp05_di" bpmnElement="st45_bp05"><dc:Bounds x="2150" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev47_bp05_di" bpmnElement="ev47_bp05"><dc:Bounds x="2280" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at50_bp05_di" bpmnElement="at50_bp05"><dc:Bounds x="2248" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev53_bp05_di" bpmnElement="ev53_bp05"><dc:Bounds x="2418" y="202" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="2386" y="244" width="100" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="af3_bp05_di" bpmnElement="af3_bp05"><di:waypoint x="266" y="220" /><di:waypoint x="336" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf6_bp05_di" bpmnElement="sf6_bp05"><di:waypoint x="404" y="530" /><di:waypoint x="434" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf8_bp05_di" bpmnElement="sf8_bp05"><di:waypoint x="534" y="530" /><di:waypoint x="564" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf9_bp05_di" bpmnElement="mf9_bp05"><di:waypoint x="386" y="260" /><di:waypoint x="386" y="512" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af11_bp05_di" bpmnElement="af11_bp05"><di:waypoint x="436" y="220" /><di:waypoint x="532" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf12_bp05_di" bpmnElement="mf12_bp05"><di:waypoint x="582" y="512" /><di:waypoint x="582" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af14_bp05_di" bpmnElement="af14_bp05"><di:waypoint x="632" y="220" /><di:waypoint x="702" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf17_bp05_di" bpmnElement="sf17_bp05"><di:waypoint x="770" y="530" /><di:waypoint x="800" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf19_bp05_di" bpmnElement="sf19_bp05"><di:waypoint x="900" y="530" /><di:waypoint x="930" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf21_bp05_di" bpmnElement="sf21_bp05"><di:waypoint x="1030" y="530" /><di:waypoint x="1060" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf22_bp05_di" bpmnElement="mf22_bp05"><di:waypoint x="752" y="260" /><di:waypoint x="752" y="512" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af24_bp05_di" bpmnElement="af24_bp05"><di:waypoint x="802" y="220" /><di:waypoint x="1166" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf27_bp05_di" bpmnElement="sf27_bp05"><di:waypoint x="1234" y="530" /><di:waypoint x="1264" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf29_bp05_di" bpmnElement="sf29_bp05"><di:waypoint x="1364" y="530" /><di:waypoint x="1394" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf31_bp05_di" bpmnElement="sf31_bp05"><di:waypoint x="1494" y="530" /><di:waypoint x="1524" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf33_bp05_di" bpmnElement="sf33_bp05"><di:waypoint x="1624" y="530" /><di:waypoint x="1654" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf34_bp05_di" bpmnElement="mf34_bp05"><di:waypoint x="1216" y="260" /><di:waypoint x="1216" y="512" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af36_bp05_di" bpmnElement="af36_bp05"><di:waypoint x="1266" y="220" /><di:waypoint x="1622" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf37_bp05_di" bpmnElement="mf37_bp05"><di:waypoint x="1672" y="512" /><di:waypoint x="1672" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af39_bp05_di" bpmnElement="af39_bp05"><di:waypoint x="1722" y="220" /><di:waypoint x="1792" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf42_bp05_di" bpmnElement="sf42_bp05"><di:waypoint x="1860" y="530" /><di:waypoint x="1890" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf44_bp05_di" bpmnElement="sf44_bp05"><di:waypoint x="1990" y="530" /><di:waypoint x="2020" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf46_bp05_di" bpmnElement="sf46_bp05"><di:waypoint x="2120" y="530" /><di:waypoint x="2150" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf48_bp05_di" bpmnElement="sf48_bp05"><di:waypoint x="2250" y="530" /><di:waypoint x="2280" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf49_bp05_di" bpmnElement="mf49_bp05"><di:waypoint x="1842" y="260" /><di:waypoint x="1842" y="512" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af51_bp05_di" bpmnElement="af51_bp05"><di:waypoint x="1892" y="220" /><di:waypoint x="2248" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf52_bp05_di" bpmnElement="mf52_bp05"><di:waypoint x="2298" y="512" /><di:waypoint x="2298" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af54_bp05_di" bpmnElement="af54_bp05"><di:waypoint x="2348" y="220" /><di:waypoint x="2418" y="220" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

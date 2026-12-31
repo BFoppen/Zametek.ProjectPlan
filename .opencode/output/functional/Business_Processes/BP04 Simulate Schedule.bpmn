@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sources: src/Zametek.ViewModel.ProjectPlan/SimulationManagement/SimulationManagerViewModel.cs, src/Zametek.ViewModel.ProjectPlan/SimulationChartManagement/SimulationChartManagerViewModel.cs:RunSimulationCommand, SimulationChartManagerViewModel.cs:ExportCsvFilesCommand, SimulationChartManagerViewModel.cs:ExportWorkbookCommand, docs/SIMULATION-PLAN.md -->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_bp04" targetNamespace="http://bpmn.io/schema/bpmn" exporter="functional-doc-toolkit" exporterVersion="1">
+  <bpmn:collaboration id="Collaboration_bp04">
+    <bpmn:participant id="Pool_actor_bp04" name="Planner" processRef="Process_actor_bp04" />
+    <bpmn:participant id="Pool_sys_bp04" name="System" processRef="Process_sys_bp04" />
+    <bpmn:messageFlow id="mf9_bp04" sourceRef="at2_bp04" targetRef="ev4_bp04" />
+    <bpmn:messageFlow id="mf25_bp04" sourceRef="at10_bp04" targetRef="ev12_bp04" />
+    <bpmn:messageFlow id="mf28_bp04" sourceRef="ev23_bp04" targetRef="at26_bp04" />
+    <bpmn:messageFlow id="mf41_bp04" sourceRef="at33_bp04" targetRef="ev36_bp04" />
+    <bpmn:messageFlow id="mf44_bp04" sourceRef="ev39_bp04" targetRef="at42_bp04" />
+    <bpmn:messageFlow id="mf52_bp04" sourceRef="at45_bp04" targetRef="ev47_bp04" />
+    <bpmn:messageFlow id="mf55_bp04" sourceRef="ev50_bp04" targetRef="at53_bp04" />
+    <bpmn:messageFlow id="mf63_bp04" sourceRef="at56_bp04" targetRef="ev58_bp04" />
+    <bpmn:messageFlow id="mf66_bp04" sourceRef="ev61_bp04" targetRef="at64_bp04" />
+    <bpmn:messageFlow id="mf74_bp04" sourceRef="at67_bp04" targetRef="ev69_bp04" />
+    <bpmn:messageFlow id="mf77_bp04" sourceRef="ev72_bp04" targetRef="at75_bp04" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_actor_bp04" isExecutable="false">
+    <bpmn:startEvent id="ev1_bp04" name="Compiled plan is open">
+      <bpmn:outgoing>af3_bp04</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_s_bp04" />
+    </bpmn:startEvent>
+    <bpmn:task id="at2_bp04" name="Set simulation settings">
+      <bpmn:incoming>af3_bp04</bpmn:incoming>
+      <bpmn:outgoing>af11_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at10_bp04" name="Run simulation">
+      <bpmn:incoming>af11_bp04</bpmn:incoming>
+      <bpmn:outgoing>af27_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at26_bp04" name="Watch progress">
+      <bpmn:incoming>af27_bp04</bpmn:incoming>
+      <bpmn:outgoing>af30_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="gw29_bp04" name="Run valid and not cancelled?">
+      <bpmn:incoming>af30_bp04</bpmn:incoming>
+      <bpmn:outgoing>af32_bp04</bpmn:outgoing>
+      <bpmn:outgoing>af34_bp04</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:task id="at31_bp04" name="See error or cancelled status">
+      <bpmn:incoming>af32_bp04</bpmn:incoming>
+      <bpmn:outgoing>af35_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at33_bp04" name="Review chart and metrics">
+      <bpmn:incoming>af34_bp04</bpmn:incoming>
+      <bpmn:incoming>af35_bp04</bpmn:incoming>
+      <bpmn:outgoing>af43_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at42_bp04" name="Read simulation results">
+      <bpmn:incoming>af43_bp04</bpmn:incoming>
+      <bpmn:outgoing>af46_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at45_bp04" name="Save chart image">
+      <bpmn:incoming>af46_bp04</bpmn:incoming>
+      <bpmn:outgoing>af54_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at53_bp04" name="Receive image">
+      <bpmn:incoming>af54_bp04</bpmn:incoming>
+      <bpmn:outgoing>af57_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at56_bp04" name="Export CSV files">
+      <bpmn:incoming>af57_bp04</bpmn:incoming>
+      <bpmn:outgoing>af65_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at64_bp04" name="Receive CSV files">
+      <bpmn:incoming>af65_bp04</bpmn:incoming>
+      <bpmn:outgoing>af68_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at67_bp04" name="Export workbook">
+      <bpmn:incoming>af68_bp04</bpmn:incoming>
+      <bpmn:outgoing>af76_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="at75_bp04" name="Receive workbook">
+      <bpmn:incoming>af76_bp04</bpmn:incoming>
+      <bpmn:outgoing>af79_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev78_bp04" name="Simulation result reviewed or exported">
+      <bpmn:incoming>af79_bp04</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="af3_bp04" sourceRef="ev1_bp04" targetRef="at2_bp04" />
+    <bpmn:sequenceFlow id="af11_bp04" sourceRef="at2_bp04" targetRef="at10_bp04" />
+    <bpmn:sequenceFlow id="af27_bp04" sourceRef="at10_bp04" targetRef="at26_bp04" />
+    <bpmn:sequenceFlow id="af30_bp04" sourceRef="at26_bp04" targetRef="gw29_bp04" />
+    <bpmn:sequenceFlow id="af32_bp04" name="no" sourceRef="gw29_bp04" targetRef="at31_bp04" />
+    <bpmn:sequenceFlow id="af34_bp04" name="yes" sourceRef="gw29_bp04" targetRef="at33_bp04" />
+    <bpmn:sequenceFlow id="af35_bp04" sourceRef="at31_bp04" targetRef="at33_bp04" />
+    <bpmn:sequenceFlow id="af43_bp04" sourceRef="at33_bp04" targetRef="at42_bp04" />
+    <bpmn:sequenceFlow id="af46_bp04" sourceRef="at42_bp04" targetRef="at45_bp04" />
+    <bpmn:sequenceFlow id="af54_bp04" sourceRef="at45_bp04" targetRef="at53_bp04" />
+    <bpmn:sequenceFlow id="af57_bp04" sourceRef="at53_bp04" targetRef="at56_bp04" />
+    <bpmn:sequenceFlow id="af65_bp04" sourceRef="at56_bp04" targetRef="at64_bp04" />
+    <bpmn:sequenceFlow id="af68_bp04" sourceRef="at64_bp04" targetRef="at67_bp04" />
+    <bpmn:sequenceFlow id="af76_bp04" sourceRef="at67_bp04" targetRef="at75_bp04" />
+    <bpmn:sequenceFlow id="af79_bp04" sourceRef="at75_bp04" targetRef="ev78_bp04" />
+  </bpmn:process>
+  <bpmn:process id="Process_sys_bp04" isExecutable="false">
+    <bpmn:startEvent id="ev4_bp04">
+      <bpmn:outgoing>sf6_bp04</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_3_bp04" />
+    </bpmn:startEvent>
+    <bpmn:task id="st5_bp04" name="Store settings in scenario">
+      <bpmn:incoming>sf6_bp04</bpmn:incoming>
+      <bpmn:outgoing>sf8_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev7_bp04">
+      <bpmn:incoming>sf8_bp04</bpmn:incoming>
+      <bpmn:messageEventDefinition id="med_6_bp04" />
+    </bpmn:endEvent>
+    <bpmn:startEvent id="ev12_bp04">
+      <bpmn:outgoing>sf14_bp04</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_11_bp04" />
+    </bpmn:startEvent>
+    <bpmn:task id="st13_bp04" name="Validate settings and compilation">
+      <bpmn:incoming>sf14_bp04</bpmn:incoming>
+      <bpmn:outgoing>sf16_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="st15_bp04" name="Pick seed, copy plan">
+      <bpmn:incoming>sf16_bp04</bpmn:incoming>
+      <bpmn:outgoing>sf18_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="st17_bp04" name="Run Monte Carlo iterations">
+      <bpmn:incoming>sf18_bp04</bpmn:incoming>
+      <bpmn:outgoing>sf20_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="st19_bp04" name="Analyse result">
+      <bpmn:incoming>sf20_bp04</bpmn:incoming>
+      <bpmn:outgoing>sf22_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="st21_bp04" name="Store summary if scenario unchanged">
+      <bpmn:incoming>sf22_bp04</bpmn:incoming>
+      <bpmn:outgoing>sf24_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev23_bp04">
+      <bpmn:incoming>sf24_bp04</bpmn:incoming>
+      <bpmn:messageEventDefinition id="med_22_bp04" />
+    </bpmn:endEvent>
+    <bpmn:startEvent id="ev36_bp04">
+      <bpmn:outgoing>sf38_bp04</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_35_bp04" />
+    </bpmn:startEvent>
+    <bpmn:task id="st37_bp04" name="Build statistics, paths, histogram">
+      <bpmn:incoming>sf38_bp04</bpmn:incoming>
+      <bpmn:outgoing>sf40_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev39_bp04">
+      <bpmn:incoming>sf40_bp04</bpmn:incoming>
+      <bpmn:messageEventDefinition id="med_38_bp04" />
+    </bpmn:endEvent>
+    <bpmn:startEvent id="ev47_bp04">
+      <bpmn:outgoing>sf49_bp04</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_46_bp04" />
+    </bpmn:startEvent>
+    <bpmn:task id="st48_bp04" name="SI03.04 Write chart image">
+      <bpmn:incoming>sf49_bp04</bpmn:incoming>
+      <bpmn:outgoing>sf51_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev50_bp04">
+      <bpmn:incoming>sf51_bp04</bpmn:incoming>
+      <bpmn:messageEventDefinition id="med_49_bp04" />
+    </bpmn:endEvent>
+    <bpmn:startEvent id="ev58_bp04">
+      <bpmn:outgoing>sf60_bp04</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_57_bp04" />
+    </bpmn:startEvent>
+    <bpmn:task id="st59_bp04" name="SI03.06 Write simulation CSV files">
+      <bpmn:incoming>sf60_bp04</bpmn:incoming>
+      <bpmn:outgoing>sf62_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev61_bp04">
+      <bpmn:incoming>sf62_bp04</bpmn:incoming>
+      <bpmn:messageEventDefinition id="med_60_bp04" />
+    </bpmn:endEvent>
+    <bpmn:startEvent id="ev69_bp04">
+      <bpmn:outgoing>sf71_bp04</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="med_68_bp04" />
+    </bpmn:startEvent>
+    <bpmn:task id="st70_bp04" name="SI03.06 Write simulation workbook">
+      <bpmn:incoming>sf71_bp04</bpmn:incoming>
+      <bpmn:outgoing>sf73_bp04</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="ev72_bp04">
+      <bpmn:incoming>sf73_bp04</bpmn:incoming>
+      <bpmn:messageEventDefinition id="med_71_bp04" />
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="sf6_bp04" sourceRef="ev4_bp04" targetRef="st5_bp04" />
+    <bpmn:sequenceFlow id="sf8_bp04" sourceRef="st5_bp04" targetRef="ev7_bp04" />
+    <bpmn:sequenceFlow id="sf14_bp04" sourceRef="ev12_bp04" targetRef="st13_bp04" />
+    <bpmn:sequenceFlow id="sf16_bp04" sourceRef="st13_bp04" targetRef="st15_bp04" />
+    <bpmn:sequenceFlow id="sf18_bp04" sourceRef="st15_bp04" targetRef="st17_bp04" />
+    <bpmn:sequenceFlow id="sf20_bp04" sourceRef="st17_bp04" targetRef="st19_bp04" />
+    <bpmn:sequenceFlow id="sf22_bp04" sourceRef="st19_bp04" targetRef="st21_bp04" />
+    <bpmn:sequenceFlow id="sf24_bp04" sourceRef="st21_bp04" targetRef="ev23_bp04" />
+    <bpmn:sequenceFlow id="sf38_bp04" sourceRef="ev36_bp04" targetRef="st37_bp04" />
+    <bpmn:sequenceFlow id="sf40_bp04" sourceRef="st37_bp04" targetRef="ev39_bp04" />
+    <bpmn:sequenceFlow id="sf49_bp04" sourceRef="ev47_bp04" targetRef="st48_bp04" />
+    <bpmn:sequenceFlow id="sf51_bp04" sourceRef="st48_bp04" targetRef="ev50_bp04" />
+    <bpmn:sequenceFlow id="sf60_bp04" sourceRef="ev58_bp04" targetRef="st59_bp04" />
+    <bpmn:sequenceFlow id="sf62_bp04" sourceRef="st59_bp04" targetRef="ev61_bp04" />
+    <bpmn:sequenceFlow id="sf71_bp04" sourceRef="ev69_bp04" targetRef="st70_bp04" />
+    <bpmn:sequenceFlow id="sf73_bp04" sourceRef="st70_bp04" targetRef="ev72_bp04" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_bp04">
+    <bpmndi:BPMNPlane id="BPMNPlane_bp04" bpmnElement="Collaboration_bp04">
+      <bpmndi:BPMNShape id="Pool_actor_di_bp04" bpmnElement="Pool_actor_bp04" isHorizontal="true"><dc:Bounds x="160" y="80" width="3271" height="280" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Pool_sys_di_bp04" bpmnElement="Pool_sys_bp04" isHorizontal="true"><dc:Bounds x="160" y="390" width="3271" height="280" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev1_bp04_di" bpmnElement="ev1_bp04"><dc:Bounds x="230" y="202" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="198" y="244" width="100" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at2_bp04_di" bpmnElement="at2_bp04"><dc:Bounds x="336" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev4_bp04_di" bpmnElement="ev4_bp04"><dc:Bounds x="368" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st5_bp04_di" bpmnElement="st5_bp04"><dc:Bounds x="434" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev7_bp04_di" bpmnElement="ev7_bp04"><dc:Bounds x="564" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at10_bp04_di" bpmnElement="at10_bp04"><dc:Bounds x="670" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev12_bp04_di" bpmnElement="ev12_bp04"><dc:Bounds x="702" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st13_bp04_di" bpmnElement="st13_bp04"><dc:Bounds x="768" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st15_bp04_di" bpmnElement="st15_bp04"><dc:Bounds x="898" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st17_bp04_di" bpmnElement="st17_bp04"><dc:Bounds x="1028" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st19_bp04_di" bpmnElement="st19_bp04"><dc:Bounds x="1158" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st21_bp04_di" bpmnElement="st21_bp04"><dc:Bounds x="1288" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev23_bp04_di" bpmnElement="ev23_bp04"><dc:Bounds x="1418" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at26_bp04_di" bpmnElement="at26_bp04"><dc:Bounds x="1386" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw29_bp04_di" bpmnElement="gw29_bp04"><dc:Bounds x="1556" y="195" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1531" y="161" width="100" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at31_bp04_di" bpmnElement="at31_bp04"><dc:Bounds x="1641" y="300" width="100" height="60" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at33_bp04_di" bpmnElement="at33_bp04"><dc:Bounds x="1811" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev36_bp04_di" bpmnElement="ev36_bp04"><dc:Bounds x="1843" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st37_bp04_di" bpmnElement="st37_bp04"><dc:Bounds x="1909" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev39_bp04_di" bpmnElement="ev39_bp04"><dc:Bounds x="2039" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at42_bp04_di" bpmnElement="at42_bp04"><dc:Bounds x="2007" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at45_bp04_di" bpmnElement="at45_bp04"><dc:Bounds x="2177" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev47_bp04_di" bpmnElement="ev47_bp04"><dc:Bounds x="2209" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st48_bp04_di" bpmnElement="st48_bp04"><dc:Bounds x="2275" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev50_bp04_di" bpmnElement="ev50_bp04"><dc:Bounds x="2405" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at53_bp04_di" bpmnElement="at53_bp04"><dc:Bounds x="2373" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at56_bp04_di" bpmnElement="at56_bp04"><dc:Bounds x="2543" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev58_bp04_di" bpmnElement="ev58_bp04"><dc:Bounds x="2575" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st59_bp04_di" bpmnElement="st59_bp04"><dc:Bounds x="2641" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev61_bp04_di" bpmnElement="ev61_bp04"><dc:Bounds x="2771" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at64_bp04_di" bpmnElement="at64_bp04"><dc:Bounds x="2739" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at67_bp04_di" bpmnElement="at67_bp04"><dc:Bounds x="2909" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev69_bp04_di" bpmnElement="ev69_bp04"><dc:Bounds x="2941" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="st70_bp04_di" bpmnElement="st70_bp04"><dc:Bounds x="3007" y="490" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev72_bp04_di" bpmnElement="ev72_bp04"><dc:Bounds x="3137" y="512" width="36" height="36" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="at75_bp04_di" bpmnElement="at75_bp04"><dc:Bounds x="3105" y="180" width="100" height="80" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ev78_bp04_di" bpmnElement="ev78_bp04"><dc:Bounds x="3275" y="202" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="3243" y="244" width="100" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="af3_bp04_di" bpmnElement="af3_bp04"><di:waypoint x="266" y="220" /><di:waypoint x="336" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf6_bp04_di" bpmnElement="sf6_bp04"><di:waypoint x="404" y="530" /><di:waypoint x="434" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf8_bp04_di" bpmnElement="sf8_bp04"><di:waypoint x="534" y="530" /><di:waypoint x="564" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf9_bp04_di" bpmnElement="mf9_bp04"><di:waypoint x="386" y="260" /><di:waypoint x="386" y="512" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af11_bp04_di" bpmnElement="af11_bp04"><di:waypoint x="436" y="220" /><di:waypoint x="670" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf14_bp04_di" bpmnElement="sf14_bp04"><di:waypoint x="738" y="530" /><di:waypoint x="768" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf16_bp04_di" bpmnElement="sf16_bp04"><di:waypoint x="868" y="530" /><di:waypoint x="898" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf18_bp04_di" bpmnElement="sf18_bp04"><di:waypoint x="998" y="530" /><di:waypoint x="1028" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf20_bp04_di" bpmnElement="sf20_bp04"><di:waypoint x="1128" y="530" /><di:waypoint x="1158" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf22_bp04_di" bpmnElement="sf22_bp04"><di:waypoint x="1258" y="530" /><di:waypoint x="1288" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf24_bp04_di" bpmnElement="sf24_bp04"><di:waypoint x="1388" y="530" /><di:waypoint x="1418" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf25_bp04_di" bpmnElement="mf25_bp04"><di:waypoint x="720" y="260" /><di:waypoint x="720" y="512" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af27_bp04_di" bpmnElement="af27_bp04"><di:waypoint x="770" y="220" /><di:waypoint x="1386" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf28_bp04_di" bpmnElement="mf28_bp04"><di:waypoint x="1436" y="512" /><di:waypoint x="1436" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af30_bp04_di" bpmnElement="af30_bp04"><di:waypoint x="1486" y="220" /><di:waypoint x="1556" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af32_bp04_di" bpmnElement="af32_bp04"><di:waypoint x="1581" y="245" /><di:waypoint x="1581" y="330" /><di:waypoint x="1641" y="330" /><bpmndi:BPMNLabel><dc:Bounds x="1587" y="249" width="30" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af34_bp04_di" bpmnElement="af34_bp04"><di:waypoint x="1606" y="220" /><di:waypoint x="1811" y="220" /><bpmndi:BPMNLabel><dc:Bounds x="1612" y="224" width="30" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af35_bp04_di" bpmnElement="af35_bp04"><di:waypoint x="1741" y="330" /><di:waypoint x="1791" y="330" /><di:waypoint x="1791" y="220" /><di:waypoint x="1811" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf38_bp04_di" bpmnElement="sf38_bp04"><di:waypoint x="1879" y="530" /><di:waypoint x="1909" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf40_bp04_di" bpmnElement="sf40_bp04"><di:waypoint x="2009" y="530" /><di:waypoint x="2039" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf41_bp04_di" bpmnElement="mf41_bp04"><di:waypoint x="1861" y="260" /><di:waypoint x="1861" y="512" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af43_bp04_di" bpmnElement="af43_bp04"><di:waypoint x="1911" y="220" /><di:waypoint x="2007" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf44_bp04_di" bpmnElement="mf44_bp04"><di:waypoint x="2057" y="512" /><di:waypoint x="2057" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af46_bp04_di" bpmnElement="af46_bp04"><di:waypoint x="2107" y="220" /><di:waypoint x="2177" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf49_bp04_di" bpmnElement="sf49_bp04"><di:waypoint x="2245" y="530" /><di:waypoint x="2275" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf51_bp04_di" bpmnElement="sf51_bp04"><di:waypoint x="2375" y="530" /><di:waypoint x="2405" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf52_bp04_di" bpmnElement="mf52_bp04"><di:waypoint x="2227" y="260" /><di:waypoint x="2227" y="512" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af54_bp04_di" bpmnElement="af54_bp04"><di:waypoint x="2277" y="220" /><di:waypoint x="2373" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf55_bp04_di" bpmnElement="mf55_bp04"><di:waypoint x="2423" y="512" /><di:waypoint x="2423" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af57_bp04_di" bpmnElement="af57_bp04"><di:waypoint x="2473" y="220" /><di:waypoint x="2543" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf60_bp04_di" bpmnElement="sf60_bp04"><di:waypoint x="2611" y="530" /><di:waypoint x="2641" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf62_bp04_di" bpmnElement="sf62_bp04"><di:waypoint x="2741" y="530" /><di:waypoint x="2771" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf63_bp04_di" bpmnElement="mf63_bp04"><di:waypoint x="2593" y="260" /><di:waypoint x="2593" y="512" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af65_bp04_di" bpmnElement="af65_bp04"><di:waypoint x="2643" y="220" /><di:waypoint x="2739" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf66_bp04_di" bpmnElement="mf66_bp04"><di:waypoint x="2789" y="512" /><di:waypoint x="2789" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af68_bp04_di" bpmnElement="af68_bp04"><di:waypoint x="2839" y="220" /><di:waypoint x="2909" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf71_bp04_di" bpmnElement="sf71_bp04"><di:waypoint x="2977" y="530" /><di:waypoint x="3007" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="sf73_bp04_di" bpmnElement="sf73_bp04"><di:waypoint x="3107" y="530" /><di:waypoint x="3137" y="530" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf74_bp04_di" bpmnElement="mf74_bp04"><di:waypoint x="2959" y="260" /><di:waypoint x="2959" y="512" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af76_bp04_di" bpmnElement="af76_bp04"><di:waypoint x="3009" y="220" /><di:waypoint x="3105" y="220" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="mf77_bp04_di" bpmnElement="mf77_bp04"><di:waypoint x="3155" y="512" /><di:waypoint x="3155" y="260" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="af79_bp04_di" bpmnElement="af79_bp04"><di:waypoint x="3205" y="220" /><di:waypoint x="3275" y="220" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
