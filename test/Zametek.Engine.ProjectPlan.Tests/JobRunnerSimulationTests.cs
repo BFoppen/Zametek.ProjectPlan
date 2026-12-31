@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Shouldly;
 using System.Reflection;
@@ -261,8 +262,10 @@ namespace Zametek.Engine.ProjectPlan.Tests
                 runner,
                 new SimulationSettingsModel { Iterations = 200, Seed = 3, UseRandomSeed = false, TargetFinishDateTime = new DateTimeOffset(2024, 1, 30, 0, 0, 0, TimeSpan.Zero) });
 
-            JToken savedSettings = JObject.Parse(Encoding.UTF8.GetString(saved))[@"Files"]![0]![@"Scenario"]![@"SimulationSettings"]!;
-            savedSettings[@"TargetFinishDateTime"]!.Value<DateTime>().ShouldBe(new DateTime(2024, 1, 30));
+            // Read the time with its offset: a plain parse turns it into a DateTime of the local time zone of the machine.
+            using var reader = new JsonTextReader(new StringReader(Encoding.UTF8.GetString(saved))) { DateParseHandling = DateParseHandling.DateTimeOffset };
+            JToken savedSettings = JObject.Load(reader)[@"Files"]![0]![@"Scenario"]![@"SimulationSettings"]!;
+            savedSettings[@"TargetFinishDateTime"]!.Value<DateTimeOffset>().ShouldBe(new DateTimeOffset(2024, 1, 30, 0, 0, 0, TimeSpan.Zero));
             savedSettings[@"TargetFinishTime"]!.Value<int>().ShouldBe(30);
 
             // The project that the job saved gives the same target when a job runs it again.
